@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — Гобук</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="logo" href="/">Го<span>бук</span></a>
+        <span id="sessionHint" class="header-note" hidden></span>
+      </div>
+
+      <nav class="header-nav">
+        <a id="adminLink" class="btn ghost small" href="/admin.html" hidden>Админка</a>
+        <a id="loginLink" class="btn ghost small" href="/login.html">Войти</a>
+        <button id="logoutBtn" class="btn ghost small" hidden>Выйти</button>
+        <a class="btn cart-btn" href="/cart.html">
+          Корзина <span id="cartCount" class="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Каталог</h1>
+    </section>
+
+    <div class="catalog">
+      <aside id="genreList" class="genres"></aside>
+
+      <section>
+        <div class="toolbar">
+          <span id="resultCount" class="muted"></span>
+          <select id="sortSelect" class="sort-select">
+            <option value="title">По названию</option>
+            <option value="new">Сначала новые</option>
+            <option value="price_asc">Сначала дешевле</option>
+            <option value="price_desc">Сначала дороже</option>
+          </select>
+        </div>
+
+        <div id="bookGrid" class="book-grid"></div>
+        <p id="emptyState" class="empty" hidden>В этом жанре пока нет книг.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="/assets/api.js"></script>
+  <script src="/assets/catalog.js"></script>
+</body>
+</html>

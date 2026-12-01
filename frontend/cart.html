@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — Гобук</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="logo" href="/">Го<span>бук</span></a>
+        <span id="sessionHint" class="header-note" hidden></span>
+      </div>
+
+      <nav class="header-nav">
+        <a class="btn ghost small" href="/">Каталог</a>
+        <a id="adminLink" class="btn ghost small" href="/admin.html" hidden>Админка</a>
+        <a id="loginLink" class="btn ghost small" href="/login.html">Войти</a>
+        <button id="logoutBtn" class="btn ghost small" hidden>Выйти</button>
+        <a class="btn cart-btn" href="/cart.html" aria-current="page">
+          Корзина <span id="cartCount" class="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container cart-page">
+    <h1>Корзина</h1>
+    <div id="cartContent"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="/assets/api.js"></script>
+  <script src="/assets/cart.js"></script>
+</body>
+</html>

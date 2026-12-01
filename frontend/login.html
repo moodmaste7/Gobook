@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Гобук</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <a class="logo" href="/">Го<span>бук</span></a>
+      <p class="auth-sub muted">Войдите, чтобы добавлять книги в корзину</p>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="login" type="button">Вход</button>
+        <button class="tab" data-mode="register" type="button">Регистрация</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="login">Логин</label>
+          <input id="login" name="login" type="text" autocomplete="username" placeholder="Придумайте логин" required minlength="3" maxlength="60">
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" required>
+        </div>
+
+        <p id="formError" class="form-error"></p>
+
+        <button id="submitBtn" class="btn btn-block" type="submit">Войти</button>
+      </form>
+
+      <p class="muted small" style="margin-top:18px">
+        Демо-админ: admin / admin12345
+      </p>
+    </div>
+  </div>
+
+  <script src="/assets/api.js"></script>
+  <script src="/assets/login.js"></script>
+</body>
+</html>

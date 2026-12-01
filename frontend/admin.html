@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка — Гобук</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="logo" href="/">Го<span>бук</span></a>
+        <span id="sessionHint" class="header-note" hidden></span>
+      </div>
+      <nav class="header-nav">
+        <a class="btn ghost small" href="/">В каталог</a>
+        <button id="logoutBtn" class="btn ghost small">Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-head">
+      <h1>Админка</h1>
+    </div>
+
+    <div id="noAccess" class="panel empty" hidden>
+      У вас нет прав администратора. <a href="/">Вернуться в каталог</a>
+    </div>
+
+    <div id="adminContent" hidden>
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="books" type="button">Книги</button>
+        <button class="tab" data-tab="genres" type="button">Жанры</button>
+      </div>
+
+      <section id="booksPanel" class="panel">
+        <div class="panel-head">
+          <h2>Книги</h2>
+          <button id="addBookBtn" class="btn small">+ Добавить книгу</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Книга</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Цена</th>
+                <th>Остаток</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="booksBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="genresPanel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Жанры</h2>
+          <button id="addGenreBtn" class="btn small">+ Добавить жанр</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="genresBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="bookDialog">
+    <form id="bookForm">
+      <div class="dialog-head">
+        <h2 id="bookDialogTitle">Новая книга</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="bookId">
+        <div class="field">
+          <label for="bookTitle">Название</label>
+          <input id="bookTitle" required>
+        </div>
+        <div class="field">
+          <label for="bookAuthor">Автор</label>
+          <input id="bookAuthor" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bookGenre">Жанр</label>
+            <select id="bookGenre" required></select>
+          </div>
+          <div class="field">
+            <label for="bookPublished">Дата издания</label>
+            <input id="bookPublished" placeholder="1961">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bookPrice">Цена, ₽</label>
+            <input id="bookPrice" type="number" min="0" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="bookStock">Остаток, шт.</label>
+            <input id="bookStock" type="number" min="0" step="1" value="0" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bookDescription">Описание</label>
+          <textarea id="bookDescription" rows="3"></textarea>
+        </div>
+        <p id="bookError" class="form-error"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn ghost" data-close>Отмена</button>
+        <button type="submit" class="btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="genreDialog">
+    <form id="genreForm">
+      <div class="dialog-head">
+        <h2 id="genreDialogTitle">Новый жанр</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="genreId">
+        <div class="field">
+          <label for="genreName">Название</label>
+          <input id="genreName" required>
+        </div>
+        <div class="field">
+          <label for="genreDescription">Описание</label>
+          <textarea id="genreDescription" rows="3"></textarea>
+        </div>
+        <p id="genreError" class="form-error"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn ghost" data-close>Отмена</button>
+        <button type="submit" class="btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+
+  <script src="/assets/api.js"></script>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>
